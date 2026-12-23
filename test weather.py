@@ -1,3 +1,4 @@
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import train_test_split
@@ -6,8 +7,10 @@ from sklearn.metrics import accuracy_score, mean_squared_error
 import joblib
 
 
-# Load dataset
-data = pd.read_csv(r"C:\Users\RAVI\PyCharmMiscProject\weather predict\dataset_weather.csv")
+# Load dataset relative to this script's directory
+BASE_DIR = Path(__file__).resolve().parent
+DATA_PATH = BASE_DIR / "dataset_weather.csv"
+data = pd.read_csv(DATA_PATH)
 print("Columns found:", list(data.columns))
 
 print("\n--- DATASET PREVIEW ---")
@@ -64,11 +67,11 @@ print("Rain accuracy (%):", accuracy_score(y_rain.loc[X_test.index], rain_pred) 
 
 
 # Save models
-joblib.dump(reg_temp, "Temperature.pkl")
-joblib.dump(reg_humidity, "Humidity.pkl")
-joblib.dump(reg_pressure, "Pressure.pkl")
-joblib.dump(reg_wind, "WindSpeed.pkl")
-joblib.dump(rain_model, "RainClassifier.pkl")
+joblib.dump(reg_temp, BASE_DIR / "Temperature.pkl")
+joblib.dump(reg_humidity, BASE_DIR / "Humidity.pkl")
+joblib.dump(reg_pressure, BASE_DIR / "Pressure.pkl")
+joblib.dump(reg_wind, BASE_DIR / "WindSpeed.pkl")
+joblib.dump(rain_model, BASE_DIR / "RainClassifier.pkl")
 
 
 # Example prediction
@@ -104,4 +107,3 @@ plt.xticks([0, 1], ["No", "Yes"], fontsize=9)
 
 plt.tight_layout(pad=1)
 plt.show()
-
